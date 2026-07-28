@@ -1,0 +1,42 @@
+@OrderManager_HostAddress = https://localhost:7198
+@orderId = 1
+
+### Get all orders
+GET {{OrderManager_HostAddress}}/orders
+Accept: application/json
+
+### Get all orders including order lines
+GET {{OrderManager_HostAddress}}/orders?includeOrderLines=true
+Accept: application/json
+
+### Get a single order by id
+GET {{OrderManager_HostAddress}}/orders/{{orderId}}
+Accept: application/json
+
+### Create a new order with order lines
+POST {{OrderManager_HostAddress}}/orders
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "A title",
+  "description": "Laptops and accessories for the sales team",
+  "orderDate": "2025-02-01T00:00:00Z",
+  "shippingDate": "2025-02-05T00:00:00Z",
+  "orderTotal": 2520.00,
+  "customerId": 1,
+  "orderLines": [
+    {
+      "details": "Laptops for new starters",
+      "amount": 2,
+      "price": 1200.00,
+      "productId": 1
+    },
+    {
+      "details": "Portable speakers for demos",
+      "amount": 1,
+      "price": 120.00,
+      "productId": 10
+    }
+  ]
+}

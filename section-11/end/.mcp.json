@@ -1,0 +1,14 @@
+{
+    "servers": {
+        "order-manager-db": {
+            "type": "stdio",
+            "command": "uvx",
+            "args": [ "mcp-server-sqlite", "--db-path", "OrderManager/OrderManager.API/OrderManager.db" ]
+        },
+        "order-manager-discounts": {
+            "type": "stdio",
+            "command": "dotnet",
+            "args": [ "run", "--project", "OrderManager/OrderManager.MCP/OrderManager.MCP.csproj" ]
+        }
+    }
+}
