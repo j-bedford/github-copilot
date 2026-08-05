@@ -3,7 +3,7 @@
 This guide covers everything you need to set up your development environment and
 run the sample code for this course. Unlike some of my other courses, there's no
 Azure infrastructure to create here: everything runs locally, and the only cloud
-service involved is GitHub Copilot itself.
+service involved is GitHub Copilot itself. 
 
 ## Prerequisites
 
