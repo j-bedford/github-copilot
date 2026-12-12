@@ -1,7 +1,7 @@
 # Copilot Instructions
 
 ## Project Conventions
-- This is an ASP.NET Core Minimal API project using .NET 10
+- This is an ASP.NET Core Minimal API project using .NET 11
 - Use file-scoped namespaces in all C# files
 - Use the repository pattern for data access
 - Never call DbContext directly from handlers — always go through a repository
@@ -13,7 +13,7 @@
 - Endpoints are registered in EndpointRouteBuilderExtensions using MapGroup and Map* methods
 - Use EF Core with SQLite as the database provider
 - Use ProblemDetails for error responses
-- Use the built-in .NET 10 OpenAPI support (AddOpenApi / MapOpenApi) — do not use Swashbuckle
+- Use the built-in .NET 11 OpenAPI support (AddOpenApi / MapOpenApi) — do not use Swashbuckle
 
 ## Naming Conventions
 - Repository interfaces: IEntityNameRepository (e.g., IOrderRepository)
