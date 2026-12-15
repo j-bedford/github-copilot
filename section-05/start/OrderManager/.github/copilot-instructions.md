@@ -24,3 +24,4 @@
 - Service implementations: ServiceName (e.g., DiscountService)
 - AutoMapper profiles: EntityNameProfile (e.g., OrderProfile)
 - Extension methods for endpoint registration: Register{EntityName}Endpoints
+- When adding a repository implementation and interface, immediately register the repository in Program.cs with AddScoped in the same change unless explicitly instructed otherwise

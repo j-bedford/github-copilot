@@ -1,35 +1,32 @@
 using AutoMapper;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using OrderManager.API.DbContexts;
 using OrderManager.API.Entities;
 using OrderManager.API.Models;
+using OrderManager.API.Repositories;
 using OrderManager.API.Services;
+using OrderManager.API.UnitOfWork;
 
 namespace OrderManager.API.Handlers;
 
 public static class OrdersHandlers
 {
     public static async Task<Ok<IEnumerable<OrderDto>>> GetOrdersAsync(
-        OrderManagerDbContext dbContext,
+        IOrderRepository orderRepository,
         [FromServices] IMapper mapper,
         bool includeOrderLines = false)
     {
-        var orderEntities = includeOrderLines
-            ? await dbContext.Orders.Include(o => o.OrderLines).ToListAsync()
-            : await dbContext.Orders.ToListAsync();
+        var orderEntities = await orderRepository.GetOrdersAsync(includeOrderLines);
 
         return TypedResults.Ok(mapper.Map<IEnumerable<OrderDto>>(orderEntities));
     }
 
     public static async Task<Results<NotFound, Ok<OrderDto>>> GetOrderAsync(
-        OrderManagerDbContext dbContext,
+        IOrderRepository orderRepository,
         [FromServices] IMapper mapper,
         int orderId)
     {
-        var orderEntity = await dbContext.Orders
-            .FirstOrDefaultAsync(o => o.Id == orderId);
+        var orderEntity = await orderRepository.GetOrderAsync(orderId);
 
         if (orderEntity == null)
         {
@@ -40,27 +37,20 @@ public static class OrdersHandlers
     }
 
     public static async Task<CreatedAtRoute<OrderDto>> CreateOrderAsync(
-        OrderManagerDbContext dbContext,
+        [FromServices] ICreateOrderWithOrderLinesUnitOfWork unitOfWork,
         [FromServices] IMapper mapper,
         [FromServices] IDiscountService discountService,
-        OrderWithOrderLinesForCreationDto orderWithOrderLinesForCreationDto)
+        OrderWithOrderLinesForCreationDto orderWithOrderLinesForCreationDto,
+        CancellationToken cancellationToken)
     {
         var orderEntity = mapper.Map<Order>(orderWithOrderLinesForCreationDto);
 
-        dbContext.Orders.Add(orderEntity);
-
-        foreach (var orderLineDto in orderWithOrderLinesForCreationDto.OrderLines)
-        {
-            var orderLine = mapper.Map<OrderLine>(orderLineDto);
-            orderLine.Order = orderEntity;
-            dbContext.OrderLines.Add(orderLine);
-        }
-
         orderEntity = discountService.ApplyDiscount(orderEntity, 10);
 
-        await dbContext.SaveChangesAsync();
+        var savedOrder = await unitOfWork.ExecuteAsync(
+            orderEntity, orderEntity.OrderLines.ToList(), cancellationToken);
 
-        var orderToReturn = mapper.Map<OrderDto>(orderEntity);
+        var orderToReturn = mapper.Map<OrderDto>(savedOrder);
 
         return TypedResults.CreatedAtRoute(
             orderToReturn,

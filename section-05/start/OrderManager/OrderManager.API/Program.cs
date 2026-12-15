@@ -1,7 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using OrderManager.API.DbContexts;
 using OrderManager.API.Extensions;
+using OrderManager.API.Repositories;
 using OrderManager.API.Services;
+using OrderManager.API.UnitOfWork;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,7 +17,11 @@ builder.Services.AddAutoMapper(config => { },
     AppDomain.CurrentDomain.GetAssemblies());
 builder.Services.AddProblemDetails();
 
+builder.Services.AddScoped<IOrderRepository, OrderRepository>();
+builder.Services.AddScoped<IOrderLineRepository, OrderLineRepository>();
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<IDiscountService, DiscountService>();
+builder.Services.AddScoped<ICreateOrderWithOrderLinesUnitOfWork, CreateOrderWithOrderLinesUnitOfWork>();
 
 var app = builder.Build();
 
