@@ -21,6 +21,7 @@ builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<IOrderLineRepository, OrderLineRepository>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<IDiscountService, DiscountService>();
+builder.Services.AddScoped<IShippingService, ShippingService>();
 builder.Services.AddScoped<ICreateOrderWithOrderLinesUnitOfWork, CreateOrderWithOrderLinesUnitOfWork>();
 
 var app = builder.Build();
