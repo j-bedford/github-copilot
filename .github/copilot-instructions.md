@@ -14,6 +14,7 @@
 - Use EF Core with SQLite as the database provider
 - Use ProblemDetails for error responses
 - Use the built-in .NET 11 OpenAPI support (AddOpenApi / MapOpenApi) — do not use Swashbuckle
+- When creating an HTTP file in a Visual Studio solution, ensure it appears as a Solution Item rather than only creating it on disk. Register HTTP files under Solution Items using solution folder type {2150E333-8FDC-42A3-9474-1A3956D46DE8} and verify the saved solution entry.
 
 ## Naming Conventions
 - Repository interfaces: IEntityNameRepository (e.g., IOrderRepository)

@@ -16,6 +16,7 @@ builder.Services.AddDbContext<OrderManagerDbContext>(options =>
 builder.Services.AddAutoMapper(config => { },
     AppDomain.CurrentDomain.GetAssemblies());
 builder.Services.AddProblemDetails();
+builder.Services.AddValidation();
 
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<IOrderLineRepository, OrderLineRepository>();

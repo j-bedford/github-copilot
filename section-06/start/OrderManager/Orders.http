@@ -1,0 +1,39 @@
+@baseUrl = https://localhost:7198
+@orderId = 1
+
+### Get all orders
+GET {{baseUrl}}/orders
+Accept: application/json
+
+### Get all orders with order lines
+GET {{baseUrl}}/orders?includeOrderLines=true
+Accept: application/json
+
+### Get an order by ID
+GET {{baseUrl}}/orders/{{orderId}}
+Accept: application/json
+
+### Get a nonexistent order
+GET {{baseUrl}}/orders/2147483647
+Accept: application/json
+
+### Create an order with order lines
+POST {{baseUrl}}/orders
+Content-Type: application/json
+Accept: application/json
+
+{
+	"title": null,
+	"description": "A sample order",
+	"orderDate": "2025-01-15T00:00:00Z",
+	"orderTotal": 1200.00,
+	"customerId": 1,
+	"orderLines": [
+		{
+			"details": "Laptop",
+			"amount": 1,
+			"price": 1200.00,
+			"productId": 1
+		}
+	]
+}
