@@ -12,4 +12,3 @@ Generate a service class for the specified domain area.
 * Follow existing code conventions in the project
 
 Refer to #file:DiscountService.cs as the pattern to follow.
-
