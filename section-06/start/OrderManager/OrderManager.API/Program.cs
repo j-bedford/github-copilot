@@ -9,12 +9,12 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
 
-builder.Services.AddDbContext<OrderManagerDbContext>(options =>
+builder.Services.AddDbContextPool<OrderManagerDbContext>(options =>
 {
     options.UseSqlite(builder.Configuration.GetConnectionString("OrderManagerDB"));
 });
 builder.Services.AddAutoMapper(config => { },
-    AppDomain.CurrentDomain.GetAssemblies());
+    typeof(OrderRepository).Assembly);
 builder.Services.AddProblemDetails();
 builder.Services.AddValidation();
 

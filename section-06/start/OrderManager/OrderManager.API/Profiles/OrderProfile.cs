@@ -8,7 +8,8 @@ public class OrderProfile : Profile
 {
     public OrderProfile()
     {
-        CreateMap<Order, OrderDto>();
+        CreateMap<Order, OrderDto>()
+            .ForMember(dto => dto.OrderLines, options => options.ExplicitExpansion());
         CreateMap<OrderWithOrderLinesForCreationDto, Order>();
     }
 }

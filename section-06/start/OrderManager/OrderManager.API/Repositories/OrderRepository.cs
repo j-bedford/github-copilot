@@ -1,25 +1,42 @@
+using AutoMapper;
+using AutoMapper.QueryableExtensions;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
 using OrderManager.API.DbContexts;
 using OrderManager.API.Entities;
+using OrderManager.API.Models;
 
 namespace OrderManager.API.Repositories;
 
-public class OrderRepository(OrderManagerDbContext dbContext) : IOrderRepository
+public class OrderRepository(OrderManagerDbContext dbContext, AutoMapper.IConfigurationProvider configuration) : IOrderRepository
 {
+    private static readonly Lazy<MapperConfiguration> DefaultConfiguration = new(() =>
+        new MapperConfiguration(cfg => cfg.AddMaps(typeof(OrderRepository).Assembly), NullLoggerFactory.Instance));
+
+    public OrderRepository(OrderManagerDbContext dbContext) : this(dbContext, DefaultConfiguration.Value) { }
+
     private readonly OrderManagerDbContext _dbContext = dbContext;
 
-    public async Task<IEnumerable<Order>> GetOrdersAsync(bool includeOrderLines)
+    public async Task<IEnumerable<OrderDto>> GetOrdersAsync(bool includeOrderLines, int offset = 0, int? limit = null)
     {
+        IQueryable<Order> query =
+            _dbContext.Orders.AsNoTracking().OrderBy(o => o.Id);
+
+        if (limit.HasValue)
+        {
+            query = query.Skip(offset).Take(limit.Value);
+        }
+
         return includeOrderLines
-            ? await _dbContext.Orders.Include(o => o.OrderLines).ToListAsync()
-            : await _dbContext.Orders.ToListAsync();
+            ? await query.AsSplitQuery().ProjectTo<OrderDto>(configuration, null, dto => dto.OrderLines).ToListAsync()
+            : await query.ProjectTo<OrderDto>(configuration).ToListAsync();
     }
 
-    public async Task<Order?> GetOrderAsync(int orderId)
-    {
-        return await _dbContext.Orders
-            .FirstOrDefaultAsync(o => o.Id == orderId);
-    }
+    private static readonly Func<OrderManagerDbContext, int, Task<Order?>> FindOrder =
+        EF.CompileAsyncQuery((OrderManagerDbContext db, int id) =>
+            db.Orders.AsNoTracking().FirstOrDefault(order => order.Id == id));
+
+    public Task<Order?> GetOrderAsync(int orderId) => FindOrder(_dbContext, orderId);
 
     public void AddOrder(Order order)
     {

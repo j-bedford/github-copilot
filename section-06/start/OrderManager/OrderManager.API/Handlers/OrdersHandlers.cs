@@ -11,14 +11,26 @@ namespace OrderManager.API.Handlers;
 
 public static class OrdersHandlers
 {
-    public static async Task<Ok<IEnumerable<OrderDto>>> GetOrdersAsync(
+    public static async Task<Results<Ok<IEnumerable<OrderDto>>, ProblemHttpResult>> GetOrdersAsync(
         IOrderRepository orderRepository,
-        [FromServices] IMapper mapper,
-        bool includeOrderLines = false)
+        bool includeOrderLines = false,
+        int? pageNumber = null,
+        int? pageSize = null)
     {
-        var orderEntities = await orderRepository.GetOrdersAsync(includeOrderLines);
+        if (pageNumber.HasValue || pageSize.HasValue)
+        {
+            pageNumber ??= 1;
+            pageSize ??= 50;
+        }
 
-        return TypedResults.Ok(mapper.Map<IEnumerable<OrderDto>>(orderEntities));
+        var offset = ((long)(pageNumber ?? 1) - 1) * (pageSize ?? 0);
+        if (pageNumber is < 1 || pageSize is < 1 or > 100 || offset > int.MaxValue)
+        {
+            return TypedResults.Problem(statusCode: StatusCodes.Status400BadRequest,
+                detail: "Use a positive pageNumber, a pageSize between 1 and 100, and an offset within Int32 range.");
+        }
+
+        return TypedResults.Ok(await orderRepository.GetOrdersAsync(includeOrderLines, (int)offset, pageSize));
     }
 
     public static async Task<Results<NotFound, Ok<OrderDto>>> GetOrderAsync(
@@ -26,14 +38,14 @@ public static class OrdersHandlers
         [FromServices] IMapper mapper,
         int orderId)
     {
-        var orderEntity = await orderRepository.GetOrderAsync(orderId);
+        var order = await orderRepository.GetOrderAsync(orderId);
 
-        if (orderEntity == null)
+        if (order == null)
         {
             return TypedResults.NotFound();
         }
 
-        return TypedResults.Ok(mapper.Map<OrderDto>(orderEntity));
+        return TypedResults.Ok(mapper.Map<OrderDto>(order));
     }
 
     public static async Task<CreatedAtRoute<OrderDto>> CreateOrderAsync(
