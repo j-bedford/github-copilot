@@ -1,4 +1,5 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
 
   <PropertyGroup>
     <TargetFrameworks>net11.0</TargetFrameworks>
@@ -12,5 +13,12 @@
 
   <ItemGroup>
     <ProjectReference Include="..\OrderManager.API\OrderManager.API.csproj" />
+  </ItemGroup>
+
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+
+  <!-- The diagnosers targets add a .NET 10 assembly already provided by .NET 11. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <Reference Remove="System.Collections.Immutable" />
   </ItemGroup>
 </Project>
