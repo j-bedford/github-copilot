@@ -38,12 +38,11 @@ public static class OrdersHandlers
         [FromServices] IMapper mapper,
         int orderId)
     {
-        var order = await orderRepository.GetOrderAsync(orderId);
+        var order =
+            await orderRepository.GetOrderAsync(orderId);
 
-        if (order == null)
-        {
+        if (order is null)
             return TypedResults.NotFound();
-        }
 
         return TypedResults.Ok(mapper.Map<OrderDto>(order));
     }
