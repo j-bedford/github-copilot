@@ -23,7 +23,7 @@ Content-Type: application/json
 Accept: application/json
 
 {
-	"title": "Junaid",
+	"title": "Junaid Bedford",
 	"description": "A sample order",
 	"orderDate": "2025-01-15T00:00:00Z",
 	"orderTotal": 1200.00,
