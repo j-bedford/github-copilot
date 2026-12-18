@@ -1,0 +1,1 @@
+Verified the xUnit migration guide and NuGet stable version. Replace xunit with xunit.v3, make tests executable, remove unused EF InMemory. No code changes; prior successful build and zero-test baseline remain applicable. Review: documentation only.
