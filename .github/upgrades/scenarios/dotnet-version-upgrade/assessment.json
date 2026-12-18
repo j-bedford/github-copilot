@@ -1,0 +1,739 @@
+{
+  "settings": {
+    "components": {
+      "code": true,
+      "binaries": false
+    },
+    "targetId": "net11.0",
+    "targetDisplayName": ".NETCoreApp,Version=v11.0"
+  },
+  "analysisStartTime": "2026-12-18T08:25:21.628284Z",
+  "analysisEndTime": "2026-12-18T08:25:23.5697198Z",
+  "privacyModeHelpUrl": "https://go.microsoft.com/fwlink/?linkid=2270980",
+  "stats": {
+    "summary": {
+      "projects": 3,
+      "issues": 7,
+      "incidents": 20,
+      "effort": 20
+    },
+    "charts": {
+      "severity": {
+        "Mandatory": 4,
+        "Optional": 2,
+        "Potential": 14,
+        "Information": 0
+      },
+      "category": {
+        "NuGet": 7,
+        "Project": 3,
+        "Api": 10
+      }
+    }
+  },
+  "projects": [
+    {
+      "path": "BenchmarkSuite1\\BenchmarkSuite1.csproj",
+      "startingProject": true,
+      "issues": 2,
+      "storyPoints": 3,
+      "properties": {
+        "appName": "BenchmarkSuite1",
+        "projectKind": "DotNetCoreApp",
+        "frameworks": [
+          "net10.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 3,
+        "numberOfCodeFiles": 3,
+        "linesTotal": 242,
+        "linesOfCode": 242,
+        "totalApiScanned": 1070,
+        "minLinesOfCodeToChange": 2,
+        "maxLinesOfCodeToChange": 2
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "d56135b0-66d9-47b0-993e-c689dd137dbf",
+          "ruleId": "Project.0002",
+          "projectPath": "BenchmarkSuite1\\BenchmarkSuite1.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net10.0\nRecommended target framework: net11.0",
+              "protected": "Current target framework: net10.0\nRecommended target framework: net11.0"
+            },
+            "kind": "File",
+            "path": "BenchmarkSuite1\\BenchmarkSuite1.csproj",
+            "snippet": "Current target framework: net10.0\nRecommended target framework: net11.0",
+            "protectedSnippet": "Current target framework: net10.0\nRecommended target framework: net11.0",
+            "properties": {
+              "CurrentTargetFramework": "net10.0",
+              "RecommendedTargetFramework": "net11.0"
+            }
+          }
+        },
+        {
+          "incidentId": "4ab07760-340b-4346-a870-4568280bcae0",
+          "ruleId": "Api.0002",
+          "description": "Breaking change: Microsoft.OpenApi upgraded to 3.x ",
+          "projectPath": "BenchmarkSuite1\\BenchmarkSuite1.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "IOpenApiSchemaTransformer",
+              "protected": "T:Microsoft.AspNetCore.OpenApi.IOpenApiSchemaTransformer"
+            },
+            "kind": "File",
+            "path": "BenchmarkSuite1\\obj\\Debug\\net10.0\\Microsoft.AspNetCore.OpenApi.SourceGenerators\\Microsoft.AspNetCore.OpenApi.SourceGenerators.XmlCommentGenerator\\OpenApiXmlCommentSupport.generated.cs",
+            "snippet": "IOpenApiSchemaTransformer",
+            "protectedSnippet": "T:Microsoft.AspNetCore.OpenApi.IOpenApiSchemaTransformer",
+            "label": "T:Microsoft.AspNetCore.OpenApi.IOpenApiSchemaTransformer",
+            "properties": {
+              "CharCount": "26858"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/AspNetCore.Docs/blob/main/aspnetcore/breaking-changes/11/microsoft-openapi-3x.md",
+                "isCustom": false
+              }
+            ],
+            "line": 511,
+            "column": 45
+          }
+        },
+        {
+          "incidentId": "7c5f1d40-7f78-40b6-bbaf-43bf0f7f250d",
+          "ruleId": "Api.0002",
+          "description": "Breaking change: Microsoft.OpenApi upgraded to 3.x ",
+          "projectPath": "BenchmarkSuite1\\BenchmarkSuite1.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "IOpenApiOperationTransformer",
+              "protected": "T:Microsoft.AspNetCore.OpenApi.IOpenApiOperationTransformer"
+            },
+            "kind": "File",
+            "path": "BenchmarkSuite1\\obj\\Debug\\net10.0\\Microsoft.AspNetCore.OpenApi.SourceGenerators\\Microsoft.AspNetCore.OpenApi.SourceGenerators.XmlCommentGenerator\\OpenApiXmlCommentSupport.generated.cs",
+            "snippet": "IOpenApiOperationTransformer",
+            "protectedSnippet": "T:Microsoft.AspNetCore.OpenApi.IOpenApiOperationTransformer",
+            "label": "T:Microsoft.AspNetCore.OpenApi.IOpenApiOperationTransformer",
+            "properties": {
+              "CharCount": "26858"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/AspNetCore.Docs/blob/main/aspnetcore/breaking-changes/11/microsoft-openapi-3x.md",
+                "isCustom": false
+              }
+            ],
+            "line": 345,
+            "column": 48
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "path": "OrderManager.API\\OrderManager.API.csproj",
+      "startingProject": true,
+      "issues": 6,
+      "storyPoints": 12,
+      "properties": {
+        "appName": "OrderManager.API",
+        "projectKind": "AspNetCore",
+        "frameworks": [
+          "net10.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 45,
+        "numberOfCodeFiles": 43,
+        "linesTotal": 2952,
+        "linesOfCode": 2932,
+        "totalApiScanned": 4126,
+        "minLinesOfCodeToChange": 6,
+        "maxLinesOfCodeToChange": 6
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "bada34a3-fe3f-469f-a77a-17d9c829f8f4",
+          "ruleId": "NuGet.0002",
+          "projectPath": "OrderManager.API\\OrderManager.API.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.OpenApi, 10.0.5\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.OpenApi, and replace with new package Microsoft.AspNetCore.OpenApi 11.0.1",
+              "protected": "Microsoft.AspNetCore.OpenApi, 10.0.5\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.OpenApi, and replace with new package Microsoft.AspNetCore.OpenApi 11.0.1"
+            },
+            "kind": "File",
+            "path": "OrderManager.API\\OrderManager.API.csproj",
+            "snippet": "Microsoft.AspNetCore.OpenApi, 10.0.5\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.OpenApi, and replace with new package Microsoft.AspNetCore.OpenApi 11.0.1",
+            "protectedSnippet": "Microsoft.AspNetCore.OpenApi, 10.0.5\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.OpenApi, and replace with new package Microsoft.AspNetCore.OpenApi 11.0.1",
+            "label": "Microsoft.AspNetCore.OpenApi 10.0.5",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.OpenApi",
+              "PackageVersion": "10.0.5",
+              "PackageNewVersion": "11.0.1",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "870cb8f8-1756-45bc-ba29-608e9ad54404",
+          "ruleId": "NuGet.0002",
+          "projectPath": "OrderManager.API\\OrderManager.API.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.Design, 10.0.5\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 11.0.1",
+              "protected": "Microsoft.EntityFrameworkCore.Design, 10.0.5\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 11.0.1"
+            },
+            "kind": "File",
+            "path": "OrderManager.API\\OrderManager.API.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.Design, 10.0.5\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 11.0.1",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.Design, 10.0.5\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 11.0.1",
+            "label": "Microsoft.EntityFrameworkCore.Design 10.0.5",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.Design",
+              "PackageVersion": "10.0.5",
+              "PackageNewVersion": "11.0.1",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "0fbd75f8-4cce-494f-96b5-3288f1de48f1",
+          "ruleId": "NuGet.0002",
+          "projectPath": "OrderManager.API\\OrderManager.API.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.Sqlite, 10.0.5\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Sqlite, and replace with new package Microsoft.EntityFrameworkCore.Sqlite 11.0.1",
+              "protected": "Microsoft.EntityFrameworkCore.Sqlite, 10.0.5\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Sqlite, and replace with new package Microsoft.EntityFrameworkCore.Sqlite 11.0.1"
+            },
+            "kind": "File",
+            "path": "OrderManager.API\\OrderManager.API.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.Sqlite, 10.0.5\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Sqlite, and replace with new package Microsoft.EntityFrameworkCore.Sqlite 11.0.1",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.Sqlite, 10.0.5\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Sqlite, and replace with new package Microsoft.EntityFrameworkCore.Sqlite 11.0.1",
+            "label": "Microsoft.EntityFrameworkCore.Sqlite 10.0.5",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.Sqlite",
+              "PackageVersion": "10.0.5",
+              "PackageNewVersion": "11.0.1",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "d7f9d720-55cb-473e-8165-9f084b09aedb",
+          "ruleId": "NuGet.0002",
+          "projectPath": "OrderManager.API\\OrderManager.API.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.Tools, 10.0.5\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 11.0.1",
+              "protected": "Microsoft.EntityFrameworkCore.Tools, 10.0.5\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 11.0.1"
+            },
+            "kind": "File",
+            "path": "OrderManager.API\\OrderManager.API.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.Tools, 10.0.5\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 11.0.1",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.Tools, 10.0.5\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 11.0.1",
+            "label": "Microsoft.EntityFrameworkCore.Tools 10.0.5",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.Tools",
+              "PackageVersion": "10.0.5",
+              "PackageNewVersion": "11.0.1",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "4d54c0fb-e2e1-4986-ae53-5b63bd309675",
+          "ruleId": "NuGet.0004",
+          "projectPath": "OrderManager.API\\OrderManager.API.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "AutoMapper, 16.1.1\n\nRecommendation:\n\nAutoMapper, 17.0.0",
+              "protected": "AutoMapper, 16.1.1\n\nRecommendation:\n\nAutoMapper, 17.0.0"
+            },
+            "kind": "File",
+            "path": "OrderManager.API\\OrderManager.API.csproj",
+            "snippet": "AutoMapper, 16.1.1\n\nRecommendation:\n\nAutoMapper, 17.0.0",
+            "protectedSnippet": "AutoMapper, 16.1.1\n\nRecommendation:\n\nAutoMapper, 17.0.0",
+            "label": "AutoMapper 16.1.1",
+            "properties": {
+              "PackageId": "AutoMapper",
+              "PackageVersion": "16.1.1",
+              "PackageNewVersion": "17.0.0",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "61702b48-c768-463c-ba55-5b1813235dd6",
+          "ruleId": "Project.0002",
+          "projectPath": "OrderManager.API\\OrderManager.API.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net10.0\nRecommended target framework: net11.0",
+              "protected": "Current target framework: net10.0\nRecommended target framework: net11.0"
+            },
+            "kind": "File",
+            "path": "OrderManager.API\\OrderManager.API.csproj",
+            "snippet": "Current target framework: net10.0\nRecommended target framework: net11.0",
+            "protectedSnippet": "Current target framework: net10.0\nRecommended target framework: net11.0",
+            "properties": {
+              "CurrentTargetFramework": "net10.0",
+              "RecommendedTargetFramework": "net11.0"
+            }
+          }
+        },
+        {
+          "incidentId": "810b6ea5-5277-473c-a4e1-c447d9af64c4",
+          "ruleId": "Api.0002",
+          "description": "Breaking change: Microsoft.OpenApi upgraded to 3.x ",
+          "projectPath": "OrderManager.API\\OrderManager.API.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "options.AddOperationTransformer(new XmlCommentOperationTransformer());",
+              "protected": "T:Microsoft.AspNetCore.OpenApi.OpenApiOptions"
+            },
+            "kind": "File",
+            "path": "OrderManager.API\\obj\\Debug\\net10.0\\Microsoft.AspNetCore.OpenApi.SourceGenerators\\Microsoft.AspNetCore.OpenApi.SourceGenerators.XmlCommentGenerator\\OpenApiXmlCommentSupport.generated.cs",
+            "snippet": "options.AddOperationTransformer(new XmlCommentOperationTransformer());",
+            "protectedSnippet": "T:Microsoft.AspNetCore.OpenApi.OpenApiOptions",
+            "label": "T:Microsoft.AspNetCore.OpenApi.OpenApiOptions",
+            "properties": {
+              "CharCount": "30371"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/AspNetCore.Docs/blob/main/aspnetcore/breaking-changes/11/microsoft-openapi-3x.md",
+                "isCustom": false
+              }
+            ],
+            "line": 610,
+            "column": 16
+          }
+        },
+        {
+          "incidentId": "ac563c62-2a7b-4e24-ba5a-02e5ff2b8b89",
+          "ruleId": "Api.0002",
+          "description": "Breaking change: Microsoft.OpenApi upgraded to 3.x ",
+          "projectPath": "OrderManager.API\\OrderManager.API.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "options.AddSchemaTransformer(new XmlCommentSchemaTransformer());",
+              "protected": "T:Microsoft.AspNetCore.OpenApi.OpenApiOptions"
+            },
+            "kind": "File",
+            "path": "OrderManager.API\\obj\\Debug\\net10.0\\Microsoft.AspNetCore.OpenApi.SourceGenerators\\Microsoft.AspNetCore.OpenApi.SourceGenerators.XmlCommentGenerator\\OpenApiXmlCommentSupport.generated.cs",
+            "snippet": "options.AddSchemaTransformer(new XmlCommentSchemaTransformer());",
+            "protectedSnippet": "T:Microsoft.AspNetCore.OpenApi.OpenApiOptions",
+            "label": "T:Microsoft.AspNetCore.OpenApi.OpenApiOptions",
+            "properties": {
+              "CharCount": "30371"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/AspNetCore.Docs/blob/main/aspnetcore/breaking-changes/11/microsoft-openapi-3x.md",
+                "isCustom": false
+              }
+            ],
+            "line": 609,
+            "column": 16
+          }
+        },
+        {
+          "incidentId": "d8cf1c28-1e9a-4752-b973-5b049da0a778",
+          "ruleId": "Api.0002",
+          "description": "Breaking change: Microsoft.OpenApi upgraded to 3.x ",
+          "projectPath": "OrderManager.API\\OrderManager.API.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "IOpenApiSchemaTransformer",
+              "protected": "T:Microsoft.AspNetCore.OpenApi.IOpenApiSchemaTransformer"
+            },
+            "kind": "File",
+            "path": "OrderManager.API\\obj\\Debug\\net10.0\\Microsoft.AspNetCore.OpenApi.SourceGenerators\\Microsoft.AspNetCore.OpenApi.SourceGenerators.XmlCommentGenerator\\OpenApiXmlCommentSupport.generated.cs",
+            "snippet": "IOpenApiSchemaTransformer",
+            "protectedSnippet": "T:Microsoft.AspNetCore.OpenApi.IOpenApiSchemaTransformer",
+            "label": "T:Microsoft.AspNetCore.OpenApi.IOpenApiSchemaTransformer",
+            "properties": {
+              "CharCount": "30371"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/AspNetCore.Docs/blob/main/aspnetcore/breaking-changes/11/microsoft-openapi-3x.md",
+                "isCustom": false
+              }
+            ],
+            "line": 515,
+            "column": 45
+          }
+        },
+        {
+          "incidentId": "4f743549-b972-4d74-a190-8a7b9061a759",
+          "ruleId": "Api.0002",
+          "description": "Breaking change: Microsoft.OpenApi upgraded to 3.x ",
+          "projectPath": "OrderManager.API\\OrderManager.API.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "IOpenApiOperationTransformer",
+              "protected": "T:Microsoft.AspNetCore.OpenApi.IOpenApiOperationTransformer"
+            },
+            "kind": "File",
+            "path": "OrderManager.API\\obj\\Debug\\net10.0\\Microsoft.AspNetCore.OpenApi.SourceGenerators\\Microsoft.AspNetCore.OpenApi.SourceGenerators.XmlCommentGenerator\\OpenApiXmlCommentSupport.generated.cs",
+            "snippet": "IOpenApiOperationTransformer",
+            "protectedSnippet": "T:Microsoft.AspNetCore.OpenApi.IOpenApiOperationTransformer",
+            "label": "T:Microsoft.AspNetCore.OpenApi.IOpenApiOperationTransformer",
+            "properties": {
+              "CharCount": "30371"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/AspNetCore.Docs/blob/main/aspnetcore/breaking-changes/11/microsoft-openapi-3x.md",
+                "isCustom": false
+              }
+            ],
+            "line": 349,
+            "column": 48
+          }
+        },
+        {
+          "incidentId": "853e2af9-477c-4544-b24b-10168a37c3a5",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: Exception diagnostics are suppressed when IExceptionHandler.TryHandleAsync returns true ",
+          "projectPath": "OrderManager.API\\OrderManager.API.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "app.UseExceptionHandler();",
+              "protected": "M:Microsoft.AspNetCore.Builder.ExceptionHandlerExtensions.UseExceptionHandler(Microsoft.AspNetCore.Builder.IApplicationBuilder)"
+            },
+            "kind": "File",
+            "path": "OrderManager.API\\Program.cs",
+            "snippet": "app.UseExceptionHandler();",
+            "protectedSnippet": "M:Microsoft.AspNetCore.Builder.ExceptionHandlerExtensions.UseExceptionHandler(Microsoft.AspNetCore.Builder.IApplicationBuilder)",
+            "label": "M:Microsoft.AspNetCore.Builder.ExceptionHandlerExtensions.UseExceptionHandler(Microsoft.AspNetCore.Builder.IApplicationBuilder)",
+            "properties": {
+              "CharCount": "1462"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/aspnet-core/10/exception-handler-diagnostics-suppressed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 36,
+            "column": 4
+          }
+        },
+        {
+          "incidentId": "fd9adae6-11dd-4c6a-a4a9-a52659925717",
+          "ruleId": "Api.0001",
+          "description": "API is unavailable in net8.0 ",
+          "projectPath": "OrderManager.API\\OrderManager.API.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddAutoMapper(config =\u003E { },\r\n    AppDomain.CurrentDomain.GetAssemblies());",
+              "protected": "T:Microsoft.Extensions.DependencyInjection.ServiceCollectionExtensions"
+            },
+            "kind": "File",
+            "path": "OrderManager.API\\Program.cs",
+            "snippet": "builder.Services.AddAutoMapper(config =\u003E { },\r\n    AppDomain.CurrentDomain.GetAssemblies());",
+            "protectedSnippet": "T:Microsoft.Extensions.DependencyInjection.ServiceCollectionExtensions",
+            "label": "T:Microsoft.Extensions.DependencyInjection.ServiceCollectionExtensions",
+            "properties": {
+              "CharCount": "1462"
+            },
+            "line": 15,
+            "column": 0
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "path": "OrderManager.API.UnitTests\\OrderManager.API.UnitTests.csproj",
+      "startingProject": true,
+      "issues": 4,
+      "storyPoints": 5,
+      "properties": {
+        "appName": "OrderManager.API.UnitTests",
+        "projectKind": "DotNetCoreApp",
+        "frameworks": [
+          "net10.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": true,
+        "numberOfFiles": 3,
+        "numberOfCodeFiles": 1,
+        "linesTotal": 1806,
+        "linesOfCode": 11,
+        "totalApiScanned": 685,
+        "minLinesOfCodeToChange": 2,
+        "maxLinesOfCodeToChange": 2
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "a1f781d1-88ef-471c-b5d3-68e3bdce26f2",
+          "ruleId": "NuGet.0002",
+          "projectPath": "OrderManager.API.UnitTests\\OrderManager.API.UnitTests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.InMemory, 10.0.5\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.InMemory, and replace with new package Microsoft.EntityFrameworkCore.InMemory 11.0.1",
+              "protected": "Microsoft.EntityFrameworkCore.InMemory, 10.0.5\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.InMemory, and replace with new package Microsoft.EntityFrameworkCore.InMemory 11.0.1"
+            },
+            "kind": "File",
+            "path": "OrderManager.API.UnitTests\\OrderManager.API.UnitTests.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.InMemory, 10.0.5\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.InMemory, and replace with new package Microsoft.EntityFrameworkCore.InMemory 11.0.1",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.InMemory, 10.0.5\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.InMemory, and replace with new package Microsoft.EntityFrameworkCore.InMemory 11.0.1",
+            "label": "Microsoft.EntityFrameworkCore.InMemory 10.0.5",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.InMemory",
+              "PackageVersion": "10.0.5",
+              "PackageNewVersion": "11.0.1",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "288bee0b-2e37-4e7f-a53d-fdce62681a37",
+          "ruleId": "NuGet.0005",
+          "projectPath": "OrderManager.API.UnitTests\\OrderManager.API.UnitTests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "xunit, 2.9.3\n\nRecommendation:\n\nThis package will only be updated for security issues. All future feature work has moved onto v3.\n\nGuide for migrating from xUnit.net v2 to v3: https://xunit.net/docs/getting-started/v3/migration\nRemove xunit, and replace with new package xunit, 2.9.3",
+              "protected": "xunit, 2.9.3\n\nRecommendation:\n\nThis package will only be updated for security issues. All future feature work has moved onto v3.\n\nGuide for migrating from xUnit.net v2 to v3: https://xunit.net/docs/getting-started/v3/migration\nRemove xunit, and replace with new package xunit, 2.9.3"
+            },
+            "kind": "File",
+            "path": "OrderManager.API.UnitTests\\OrderManager.API.UnitTests.csproj",
+            "snippet": "xunit, 2.9.3\n\nRecommendation:\n\nThis package will only be updated for security issues. All future feature work has moved onto v3.\n\nGuide for migrating from xUnit.net v2 to v3: https://xunit.net/docs/getting-started/v3/migration\nRemove xunit, and replace with new package xunit, 2.9.3",
+            "protectedSnippet": "xunit, 2.9.3\n\nRecommendation:\n\nThis package will only be updated for security issues. All future feature work has moved onto v3.\n\nGuide for migrating from xUnit.net v2 to v3: https://xunit.net/docs/getting-started/v3/migration\nRemove xunit, and replace with new package xunit, 2.9.3",
+            "label": "xunit 2.9.3",
+            "properties": {
+              "PackageId": "xunit",
+              "PackageVersion": "2.9.3",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "e755e9f8-05a5-4649-8c84-df934152f38c",
+          "ruleId": "Project.0002",
+          "projectPath": "OrderManager.API.UnitTests\\OrderManager.API.UnitTests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net10.0\nRecommended target framework: net11.0",
+              "protected": "Current target framework: net10.0\nRecommended target framework: net11.0"
+            },
+            "kind": "File",
+            "path": "OrderManager.API.UnitTests\\OrderManager.API.UnitTests.csproj",
+            "snippet": "Current target framework: net10.0\nRecommended target framework: net11.0",
+            "protectedSnippet": "Current target framework: net10.0\nRecommended target framework: net11.0",
+            "properties": {
+              "CurrentTargetFramework": "net10.0",
+              "RecommendedTargetFramework": "net11.0"
+            }
+          }
+        },
+        {
+          "incidentId": "4e506c00-ebba-48a5-a62e-e8979d142f96",
+          "ruleId": "Api.0002",
+          "description": "Breaking change: Microsoft.OpenApi upgraded to 3.x ",
+          "projectPath": "OrderManager.API.UnitTests\\OrderManager.API.UnitTests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "IOpenApiSchemaTransformer",
+              "protected": "T:Microsoft.AspNetCore.OpenApi.IOpenApiSchemaTransformer"
+            },
+            "kind": "File",
+            "path": "OrderManager.API.UnitTests\\obj\\Debug\\net10.0\\Microsoft.AspNetCore.OpenApi.SourceGenerators\\Microsoft.AspNetCore.OpenApi.SourceGenerators.XmlCommentGenerator\\OpenApiXmlCommentSupport.generated.cs",
+            "snippet": "IOpenApiSchemaTransformer",
+            "protectedSnippet": "T:Microsoft.AspNetCore.OpenApi.IOpenApiSchemaTransformer",
+            "label": "T:Microsoft.AspNetCore.OpenApi.IOpenApiSchemaTransformer",
+            "properties": {
+              "CharCount": "26178"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/AspNetCore.Docs/blob/main/aspnetcore/breaking-changes/11/microsoft-openapi-3x.md",
+                "isCustom": false
+              }
+            ],
+            "line": 507,
+            "column": 45
+          }
+        },
+        {
+          "incidentId": "19b261f9-e639-4414-aae9-42cc4568ee55",
+          "ruleId": "Api.0002",
+          "description": "Breaking change: Microsoft.OpenApi upgraded to 3.x ",
+          "projectPath": "OrderManager.API.UnitTests\\OrderManager.API.UnitTests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "IOpenApiOperationTransformer",
+              "protected": "T:Microsoft.AspNetCore.OpenApi.IOpenApiOperationTransformer"
+            },
+            "kind": "File",
+            "path": "OrderManager.API.UnitTests\\obj\\Debug\\net10.0\\Microsoft.AspNetCore.OpenApi.SourceGenerators\\Microsoft.AspNetCore.OpenApi.SourceGenerators.XmlCommentGenerator\\OpenApiXmlCommentSupport.generated.cs",
+            "snippet": "IOpenApiOperationTransformer",
+            "protectedSnippet": "T:Microsoft.AspNetCore.OpenApi.IOpenApiOperationTransformer",
+            "label": "T:Microsoft.AspNetCore.OpenApi.IOpenApiOperationTransformer",
+            "properties": {
+              "CharCount": "26178"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/AspNetCore.Docs/blob/main/aspnetcore/breaking-changes/11/microsoft-openapi-3x.md",
+                "isCustom": false
+              }
+            ],
+            "line": 341,
+            "column": 48
+          }
+        }
+      ],
+      "features": []
+    }
+  ],
+  "rules": {
+    "NuGet.0002": {
+      "id": "NuGet.0002",
+      "isFeature": false,
+      "description": "NuGet package upgrade is recommended for selected target framework.\n\nStandard .NET packages are recommended to have versions matching version of .NET that project targets.\n\nSome other packages also are known to work better for selected target frameworks.",
+      "label": "NuGet package upgrade is recommended",
+      "severity": "Potential",
+      "effort": 1,
+      "links": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262530",
+          "isCustom": false
+        }
+      ]
+    },
+    "NuGet.0004": {
+      "id": "NuGet.0004",
+      "isFeature": false,
+      "description": "NuGet package contains security vulnerabilities.\n\nPackage needs to be upgraded to a newer version that addresses known security vulnerabilities.",
+      "label": "NuGet package contains security vulnerability",
+      "severity": "Optional",
+      "effort": 1
+    },
+    "Project.0002": {
+      "id": "Project.0002",
+      "isFeature": false,
+      "description": "Project\u0027s target framework(s) needs to be changed to the new target framework that you selected for this upgrade.\n\nDuring upgrade target framework will be adjusted to corresponding platform when applicable. In some cases project would result in multiple target frameworks after the upgrade if it was using features that now have their own platforms in modern .NET frameworks (windows, iOS, Android etc).",
+      "label": "Project\u0027s target framework(s) needs to be changed",
+      "severity": "Mandatory",
+      "effort": 1,
+      "links": [
+        {
+          "title": "Overview of porting from .NET Framework to .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2265227",
+          "isCustom": false
+        },
+        {
+          "title": ".NET project SDKs",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2265226",
+          "isCustom": false
+        }
+      ]
+    },
+    "Api.0002": {
+      "id": "Api.0002",
+      "isFeature": false,
+      "description": "API is source incompatible for selected .NET version: requires code changes to compile successfully when targeting a new version, such as removing obsolete APIs or changing method signatures.",
+      "label": "Source incompatible for selected .NET version",
+      "severity": "Potential",
+      "effort": 1,
+      "links": [
+        {
+          "title": "Breaking changes in .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262679",
+          "isCustom": false
+        }
+      ]
+    },
+    "Api.0003": {
+      "id": "Api.0003",
+      "isFeature": false,
+      "description": "API has a behavioral change in selected .NET version: code and binaries may behave differently at runtime without needing recompilation, but the new behavior might be undesirable and require updates.",
+      "label": "Behavioral change in selected .NET version",
+      "severity": "Potential",
+      "effort": 1
+    },
+    "Api.0001": {
+      "id": "Api.0001",
+      "isFeature": false,
+      "description": "API is binary incompatible for selected .NET version: affects existing binaries, often requiring recompilation, because the API has changed in a way that prevents older binaries from loading or executing.",
+      "label": "Binary incompatible for selected .NET version",
+      "severity": "Mandatory",
+      "effort": 1,
+      "links": [
+        {
+          "title": "Breaking changes in .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262679",
+          "isCustom": false
+        }
+      ]
+    },
+    "NuGet.0005": {
+      "id": "NuGet.0005",
+      "isFeature": false,
+      "description": "NuGet package is deprecated.\n\nGo to its documentation and if there is a guidance for replacement of functionality provided by this package.",
+      "label": "NuGet package is deprecated",
+      "severity": "Optional",
+      "effort": 1,
+      "links": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262531",
+          "isCustom": false
+        }
+      ]
+    }
+  }
+}
